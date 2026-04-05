@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farukh — Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111418;
+    --surface2: #181c22;
+    --border: #1e2530;
+    --border2: #252d38;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --faint: #2a3342;
+    --green: #22d3a0;
+    --green-dim: #0d4a38;
+    --amber: #f59e0b;
+    --amber-dim: #3d2a0a;
+    --blue: #60a5fa;
+    --blue-dim: #0f2a4a;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grid overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10, 12, 15, 0.92);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--green);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    text-decoration: none;
+    border: 1px solid var(--green-dim);
+    padding: 6px 14px;
+    border-radius: 3px;
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--green-dim);
+  }
+
+  /* ── SECTIONS ── */
+  section, header { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 40px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-inner { max-width: 780px; }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 0.12em;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  h1 {
+    font-family: var(--mono);
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .hero-role {
+    font-family: var(--mono);
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .hero-role span { color: var(--green); }
+
+  .hero-desc {
+    font-size: 16px;
+    color: #94a3b8;
+    line-height: 1.8;
+    max-width: 580px;
+    margin-bottom: 40px;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .tag.green { border-color: var(--green-dim); color: var(--green); background: rgba(34,211,160,0.04); }
+  .tag.amber { border-color: var(--amber-dim); color: var(--amber); background: rgba(245,158,11,0.04); }
+  .tag.blue  { border-color: var(--blue-dim);  color: var(--blue);  background: rgba(96,165,250,0.04); }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 12px 28px;
+    background: var(--green);
+    color: #000;
+    border: none;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 12px 28px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--muted); }
+
+  /* ── STATS ── */
+  .stats-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0 40px;
+  }
+
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat {
+    padding: 32px 24px;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-val {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 96px 40px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.14em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  h2 {
+    font-family: var(--mono);
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 48px;
+    line-height: 1.2;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .project-card {
+    background: var(--surface);
+    padding: 40px;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+
+  .project-card:hover { background: var(--surface2); }
+
+  .project-card.featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .project-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .featured-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--green);
+    border: 1px solid var(--green-dim);
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+  }
+
+  .project-title {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: var(--faint);
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .project-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .metric-box {
+    background: var(--bg);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .metric-val {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* secondary project grid */
+  .projects-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 1px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .skill-group {
+    background: var(--surface);
+    padding: 32px;
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .skill-item::before {
+    content: '▸';
+    color: var(--green);
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+  }
+
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .exp-type {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .exp-role-title {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.7;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: 12px;
+    top: 3px;
+  }
+
+  .exp-bullets strong { color: var(--text); font-weight: 500; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 96px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.14em;
+    margin-bottom: 12px;
+  }
+
+  .contact-title {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .contact-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 14px;
+    transition: color 0.2s;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .contact-link:hover { color: var(--text); border-color: var(--border2); }
+
+  .contact-link-icon {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--green);
+    min-width: 24px;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .detail-icon {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    min-width: 56px;
+    letter-spacing: 0.06em;
+  }
+
+  .detail-text {
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .fade-up-1 { animation-delay: 0.1s; }
+  .fade-up-2 { animation-delay: 0.2s; }
+  .fade-up-3 { animation-delay: 0.35s; }
+  .fade-up-4 { animation-delay: 0.5s; }
+  .fade-up-5 { animation-delay: 0.65s; }
+
+  /* cursor blink */
+  .cursor::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    color: var(--green);
+    font-size: 0.85em;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .section-wrap { padding: 64px 24px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .project-card.featured { grid-template-columns: 1fr; }
+    .projects-row { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 16px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">farukh.dev / backend</div>
+  <ul class="nav-links">
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">hire_me →</a>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag fade-up fade-up-1">BACKEND ENGINEER · AVAILABLE REMOTE</div>
+      <h1 class="fade-up fade-up-2">Choudhary<br>Muhammad<br><span class="cursor">Farukh</span></h1>
+      <div class="hero-role fade-up fade-up-3">
+        Building systems that <span>don't break under pressure</span>
+      </div>
+      <p class="hero-desc fade-up fade-up-4">
+        Backend engineer specialising in distributed systems, high-availability microservices,
+        and AI pipeline infrastructure. I build the engine — the part users never see but always feel.
+        Node.js, PostgreSQL, Redis, Kubernetes, AWS. Sub-200ms at scale. 99.7% uptime in production.
+      </p>
+      <div class="hero-tags fade-up fade-up-4">
+        <span class="tag green">Node.js</span>
+        <span class="tag green">PostgreSQL</span>
+        <span class="tag green">Redis</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">AWS EKS</span>
+        <span class="tag amber">RabbitMQ</span>
+        <span class="tag amber">BullMQ</span>
+        <span class="tag blue">OpenAI API</span>
+        <span class="tag blue">LangChain</span>
+        <span class="tag blue">Pinecone</span>
+      </div>
+      <div class="hero-actions fade-up fade-up-5">
+        <a href="#projects" class="btn-primary">View work</a>
+        <a href="#contact" class="btn-ghost">Get in touch →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-val">99.7%</div><div class="stat-label">Production uptime</div></div>
+    <div class="stat"><div class="stat-val">&lt;180ms</div><div class="stat-label">p95 API latency</div></div>
+    <div class="stat"><div class="stat-val">12K+</div><div class="stat-label">Msgs/min throughput</div></div>
+    <div class="stat"><div class="stat-val">8+</div><div class="stat-label">Production systems</div></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-label">SELECTED WORK</div>
+    <h2>Systems I've engineered</h2>
+
+    <div class="projects-grid">
+      <!-- Featured -->
+      <div class="project-card featured">
+        <div>
+          <div class="project-number">
+            <span>01</span>
+            <span class="featured-badge">FEATURED</span>
+          </div>
+          <div class="project-title">High-Throughput Order Processing Pipeline</div>
+          <p class="project-desc">
+            Event-driven order pipeline for a high-volume e-commerce client. RabbitMQ with durable
+            queues and dead-letter exchange. Added an AI enrichment stage using GPT-4o function-calling
+            to classify orders by fulfilment complexity before routing. Redis write-through cache
+            reduced PostgreSQL load by 68%.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">RabbitMQ</span>
+            <span class="stack-tag">Redis</span>
+            <span class="stack-tag">PostgreSQL</span>
+            <span class="stack-tag">OpenAI API</span>
+            <span class="stack-tag">Docker</span>
+            <span class="stack-tag">AWS ECS</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-metrics">
+            <div class="metric-box">
+              <div class="metric-val">12K+</div>
+              <div class="metric-label">msgs/min</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">68%</div>
+              <div class="metric-label">DB load reduction</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">99.9%</div>
+              <div class="metric-label">Uptime</div>
+            </div>
+          </div>
+          <div style="margin-top:16px; padding:20px; border:1px solid var(--border); background:var(--bg)">
+            <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:12px;letter-spacing:.08em">KEY OUTCOMES</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:13px;color:#94a3b8">→ Exactly-once delivery via idempotent consumers</div>
+              <div style="font-size:13px;color:#94a3b8">→ p99 latency: 780ms → 140ms after Redis caching</div>
+              <div style="font-size:13px;color:#94a3b8">→ 87% reduction in duplicate processing via vector dedup</div>
+              <div style="font-size:13px;color:#94a3b8">→ 4-month Black Friday window sustained without incident</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-col grid -->
+    <div class="projects-row">
+      <div class="project-card">
+        <div class="project-number"><span>02</span></div>
+        <div class="project-title">LLM-Powered Multi-Tenant SaaS Backend</div>
+        <p class="project-desc">
+          Row-level-security multi-tenant PostgreSQL backend. LangChain RAG service with per-tenant
+          Pinecone namespaces for contextual AI responses. BullMQ async queue for all LLM workloads —
+          decoupled AI processing from the request lifecycle.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">LangChain</span>
+          <span class="stack-tag">Pinecone</span>
+          <span class="stack-tag">BullMQ</span>
+          <span class="stack-tag">Kubernetes (EKS)</span>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:16px">
+          <div><div style="font-family:var(--mono);font-size:18px;font-weight:600;color:var(--green)">300+</div><div style="font-size:11px;color:var(--muted)">concurrent users</div></div>
+          <div><div style="font-family:var(--mono);font-size:18px;font-weight:600;color:var(--amber)">&lt;800ms</div><div style="font-size:11px;color:var(--muted)">time-to-first-token</div></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number"><span>03</span></div>
+        <div class="project-title">Real-Time Fleet Tracking + AI Dispatch</div>
+        <p class="project-desc">
+          Replaced WhatsApp logistics coordination with a live tracking microservice. Firebase Realtime DB
+          for sub-2s GPS updates. GPT-4o dispatch engine assigns drivers by proximity, capacity, and
+          historical performance — decision time cut from 8 min to 45 sec.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">Firebase</span>
+          <span class="stack-tag">OpenAI API</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">AWS EC2</span>
+          <span class="stack-tag">Docker</span>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:16px">
+          <div><div style="font-family:var(--mono);font-size:18px;font-weight:600;color:var(--green)">55%</div><div style="font-size:11px;color:var(--muted)">fewer query calls</div></div>
+          <div><div style="font-family:var(--mono);font-size:18px;font-weight:600;color:var(--amber)">40%</div><div style="font-size:11px;color:var(--muted)">fewer dispatch errors</div></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number"><span>04</span></div>
+        <div class="project-title">AI-Augmented Order Processing</div>
+        <p class="project-desc">
+          Vector similarity engine on Pinecone for duplicate and fraud detection at ingestion time.
+          120+ suspicious orders flagged in first month. Deployed on AWS ECS with auto-scaling,
+          sustaining 99.9% uptime across peak traffic.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">Pinecone</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">Redis</span>
+          <span class="stack-tag">AWS ECS</span>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:16px">
+          <div><div style="font-family:var(--mono);font-size:18px;font-weight:600;color:var(--green)">87%</div><div style="font-size:11px;color:var(--muted)">duplicate reduction</div></div>
+          <div><div style="font-family:var(--mono);font-size:18px;font-weight:600;color:var(--amber)">120+</div><div style="font-size:11px;color:var(--muted)">fraud flags/month</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border)">
+  <div class="section-wrap">
+    <div class="section-label">CAPABILITIES</div>
+    <h2>Technical stack</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">CORE BACKEND</div>
+        <ul class="skill-list">
+          <li class="skill-item">Node.js / Express.js</li>
+          <li class="skill-item">PostgreSQL (Prisma / Sequelize)</li>
+          <li class="skill-item">MongoDB / Redis</li>
+          <li class="skill-item">RabbitMQ / BullMQ</li>
+          <li class="skill-item">REST APIs / GraphQL</li>
+          <li class="skill-item">JWT / OAuth 2.0</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">INFRASTRUCTURE</div>
+        <ul class="skill-list">
+          <li class="skill-item">Docker / Kubernetes (EKS)</li>
+          <li class="skill-item">AWS (EC2, ECS, EKS, S3, RDS)</li>
+          <li class="skill-item">GitHub Actions CI/CD</li>
+          <li class="skill-item">Firebase / Supabase</li>
+          <li class="skill-item">Vercel / Render</li>
+          <li class="skill-item">TypeScript / JavaScript</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI / ML STACK</div>
+        <ul class="skill-list">
+          <li class="skill-item">OpenAI API (GPT-4o, Embeddings)</li>
+          <li class="skill-item">Anthropic API</li>
+          <li class="skill-item">LangChain / RAG pipelines</li>
+          <li class="skill-item">Pinecone / Weaviate</li>
+          <li class="skill-item">HuggingFace Inference API</li>
+          <li class="skill-item">Async AI job queues (BullMQ)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-label">TRACK RECORD</div>
+    <h2>Work history</h2>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Sept 2023 — Present</div>
+        <div class="exp-company">Independent</div>
+        <div class="exp-type">Remote · Worldwide</div>
+      </div>
+      <div>
+        <div class="exp-role-title">Backend Engineer — Freelance</div>
+        <ul class="exp-bullets">
+          <li>Designed and shipped <strong>8+ production backend systems</strong> — schema design, REST/event-driven APIs, AI pipeline integration, and deployment pipelines for clients in e-commerce, logistics, and SaaS.</li>
+          <li>Built <strong>async LLM job pipelines</strong> with BullMQ and Redis, offloading OpenAI and Anthropic calls from the request cycle — p95 latency held under <strong>180ms</strong> during concurrent AI workloads.</li>
+          <li>Architected <strong>vector search backends</strong> with Pinecone and OpenAI Embeddings — indexed 200K+ product vectors, sub-100ms query latency at production volumes.</li>
+          <li>Deployed microservices on <strong>AWS EKS</strong> with Horizontal Pod Autoscaler — 99.7% uptime, sub-200ms p95 at 300+ concurrent users.</li>
+          <li>Automated CI/CD via GitHub Actions — reduced release cycle from 3 days to under <strong>4 hours</strong>; zero missed deadlines across all engagements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Sept 2022 — May 2026</div>
+        <div class="exp-company">UMT Lahore</div>
+        <div class="exp-type">BSc Software Eng.</div>
+      </div>
+      <div>
+        <div class="exp-role-title">Bachelor of Software Engineering</div>
+        <ul class="exp-bullets">
+          <li>Relevant coursework: Data Structures &amp; Algorithms, Database Systems, Computer Networks, Software Engineering Principles, Object-Oriented Programming.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-tag">READY TO BUILD</div>
+      <div class="contact-title">Let's engineer something worth running.</div>
+      <p class="contact-desc">
+        Available for full-time remote positions and backend contracts.
+        I respond within 24 hours. PKT (UTC+5) — full overlap with EU mornings and US afternoons.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:choudharyfarukh020@gmail.com" class="btn-primary">Send email</a>
+      </div>
+    </div>
+    <div class="contact-details">
+      <div class="contact-detail-item">
+        <div class="detail-icon">EMAIL</div>
+        <div class="detail-text">choudharyfarukh020@gmail.com</div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="detail-icon">LINKEDIN</div>
+        <div class="detail-text">linkedin.com/in/choudhary-farukh-0564b6249</div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="detail-icon">LOCATION</div>
+        <div class="detail-text">Lahore, Pakistan (PKT · UTC+5)<br>Open to remote &amp; relocation</div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="detail-icon">STATUS</div>
+        <div class="detail-text" style="color:var(--green)">● Immediately available</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-text">© 2025 Choudhary Muhammad Farukh</div>
+  <div class="footer-text">Built with HTML · Deployed on Vercel</div>
+</footer>
+
+</body>
+</html>
